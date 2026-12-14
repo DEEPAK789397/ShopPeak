@@ -1,25 +1,85 @@
+
 import React from 'react'
-import { ShoppingCart, ArrowRight } from 'lucide-react'
+import { ShoppingCart, ArrowRight, Sparkles } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const Hero = () => {
     const Navigate = useNavigate()
-    return (
-        <section className='relative w-full mt-8 h-[250px] md:h-[600px]' >
-            <img className='md:w-full w-full  h-full absolute md:h-full inset-0 object-cover' src={'/Images/clone_img.png'} alt='Hero'></img>
-            <div className='absolute text-start p-8 md:pl-20 md:pt-16'>
-                <h1 className='md:text-6xl text-xl font-bold md:mb-2'>Discover Amazing   </h1>
-                <h1 className='md:text-6xl text-xl font-bold mb-2 md:mb-6 '> Products at <span className='text-purple-700 text-2xl md:text-6xl'>ShopPeak</span></h1>
-                <p className=' text-sm md:text-xl mb-2 md:mb-10'>
-                    Explore the latest trends and find products <br></br>
-                    that match your style.
-                </p>
 
-                <div className='md:gap-20 flex flex-col'>
-                    <button onClick={() => Navigate("/shop")} className='text-sm bg-gradient-to-r border border-transparent from-blue-700 to-purple-600 md:h-12 rounded-3xl md:w-40 justify-center items-center  md:text-xl  transition-all duration-300 hover:border-white shadow-lg hover:shadow-purple-500/40 w-25 h-6 p-2 flex mb-2 '>Shop Now</button>
-                    <button onClick={() => Navigate("/categories")} className='text-sm flex bg-gradient-to-r from-blue-700 to-purple-600 md:h-14 rounded-3xl md:w-100 justify-center items-center  md:text-2xl md:gap-4  border border-transparent transition-all duration-300 hover:border-white shadow-lg hover:shadow-purple-500/40 w-45 h-8 p-2 '>Explore More <ArrowRight size={18} className='md:w-[30px] md:h-[30px]' /> <ShoppingCart size={18} className='md:w-7 md:h-7' /></button>
+    return (
+        <section className="w-full bg-slate-950 text-white overflow-hidden">
+
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-20">
+
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10 lg:gap-16">
+
+                    {/* Left Content */}
+                    <div className="text-center md:text-left">
+
+                        <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-4 py-2 text-sm text-purple-300 mb-6">
+                            <Sparkles size={16} />
+                            Discover Your Perfect Style
+                        </div>
+
+                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                            Upgrade Your
+                            <span className="block text-purple-400">
+                                Everyday Style
+                            </span>
+                            With ShopPeak
+                        </h1>
+
+                        <p className="mt-6 text-sm sm:text-base text-slate-400 leading-relaxed max-w-lg mx-auto md:mx-0">
+                            Explore the latest trends and discover quality products
+                            that perfectly match your style and lifestyle.
+                        </p>
+
+                        <div className="flex flex-col min-[400px]:flex-row justify-center md:justify-start gap-4 mt-8">
+
+                            <button
+                                onClick={() => Navigate("/shop")}
+                                className="flex items-center justify-center gap-3 rounded-xl bg-purple-600 hover:bg-purple-500 px-7 py-3.5 font-semibold transition"
+                            >
+                                Shop Now
+                                <ShoppingCart size={19} />
+                            </button>
+
+                            <button
+                                onClick={() => Navigate("/categories")}
+                                className="flex items-center justify-center gap-3 rounded-xl border border-slate-600 hover:border-purple-400 hover:bg-purple-500/10 px-7 py-3.5 font-semibold transition"
+                            >
+                                Explore More
+                                <ArrowRight size={19} />
+                            </button>
+
+                        </div>
+
+                        <p className="mt-7 text-xs sm:text-sm text-slate-500">
+                            Find your favourites. Shop with confidence.
+                        </p>
+
+                    </div>
+
+                    {/* Right Image */}
+                    <div className="relative">
+
+                        <div className="absolute inset-0 bg-purple-600/20 blur-3xl rounded-full"></div>
+
+                        <div className="relative overflow-hidden rounded-3xl border border-purple-500/20 shadow-2xl shadow-purple-950/40">
+
+                            <img
+                                src="/Images/clone_img.png"
+                                alt="ShopPeak Collection"
+                                className="w-full h-full sm:h-full md:h-full object-contain object-center" />
+
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
+
+                        </div>
+
+                    </div>
 
                 </div>
+
             </div>
 
         </section>

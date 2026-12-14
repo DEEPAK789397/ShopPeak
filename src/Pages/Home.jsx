@@ -5,13 +5,14 @@ import Hero from "../Components/Hero"
 import Promobanner from "../Components/Promobanner"
 import TrendingProduct from "../Components/TrendingProduct"
 
-function Home() {
+function Home({ DarkMode }) {
     return (
-        <div className="min-h-screen bg-slate-950 text-white">
+        <div className={`min-h-screen ${DarkMode ? "bg-slate-950 text-white" : "bg-slate-50 text-slate-900"
+            }`}>
             <Hero />
             <Benefits />
             <Categories />
-            <TrendingProduct />
+            <TrendingProduct DarkMode={DarkMode} />
             <Promobanner />
 
         </div>

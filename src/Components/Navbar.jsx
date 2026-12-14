@@ -6,20 +6,36 @@ import {
     ShoppingCart,
     User,
     Moon,
+    Sun,
     Search as SearchIcon,
     ChevronDown,
     X,
     Menu
 } from 'lucide-react'
+import { useSelector } from 'react-redux'
 
-const Navbar = ({Search,SetSearch}) => {
+const Navbar = ({ Search, SetSearch, SetDarkMode, DarkMode }) => {
 
     const [Categories, SetCategories] = useState(false)
     const [Details, SetDetails] = useState(false)
     const [menu, setMenu] = useState(false)
+    const WishItems = useSelector(state => state.WishList.items)
+    const CartItems = useSelector(state => state.cart.items)
+    const CartCount = CartItems.reduce((total, item) => {
+        return total + item.quantity
+    }, 0)
+    const WishCount = WishItems.length
+    const HandleDarkMode = () => {
+        SetDarkMode(!DarkMode)
+
+    }
+
 
     return (
-        <header className='fixed top-0 left-0 z-50 w-full bg-gradient-to-r from-slate-950 via-purple-950 to-slate-950'>
+        <header className={`fixed top-0 left-0 z-50 w-full ${DarkMode
+            ? "bg-slate-950 text-white"
+            : "bg-gradient-to-r from-slate-950 via-purple-950 to-slate-950 text-white"
+            }`}>
 
             <nav className='mx-auto flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 text-white'>
 
@@ -128,7 +144,7 @@ const Navbar = ({Search,SetSearch}) => {
 
                         <SearchIcon size={20} className='shrink-0 text-black' />
 
-                        <input value={Search} onChange={(e)=>SetSearch(e.target.value)}
+                        <input value={Search} onChange={(e) => SetSearch(e.target.value)}
                             className='w-full bg-transparent outline-none'
                             placeholder='Search products...'
                         />
@@ -167,7 +183,7 @@ const Navbar = ({Search,SetSearch}) => {
                                         My Profile
                                     </NavLink>
 
-                                    <NavLink to="/orders" className='rounded-lg px-4 py-3 hover:bg-purple-900/50'>
+                                    <NavLink to="/myorders" className='rounded-lg px-4 py-3 hover:bg-purple-900/50'>
                                         My Orders
                                     </NavLink>
 
@@ -175,17 +191,20 @@ const Navbar = ({Search,SetSearch}) => {
                                         My Wishlist
                                     </NavLink>
 
-                                    <NavLink to="/settings" className='rounded-lg px-4 py-3 hover:bg-purple-900/50'>
+                                    <NavLink to="/account" className='rounded-lg px-4 py-3 hover:bg-purple-900/50'>
                                         Account Settings
                                     </NavLink>
 
                                 </div>
 
                                 <div className='border-t border-slate-700 p-3'>
+                                    <NavLink to={"/login"}>
 
-                                    <button className='w-full rounded-lg bg-purple-600 py-2 font-semibold hover:bg-purple-700'>
-                                        Login / Sign Up
-                                    </button>
+                                        <button
+                                            className='w-full rounded-lg bg-purple-600 py-2 font-semibold hover:bg-purple-700'>
+                                            Login / Sign Up
+                                        </button>
+                                    </NavLink>
 
                                     <button className='mt-2 w-full rounded-lg py-2 text-red-400 hover:bg-red-500/10'>
                                         Logout
@@ -202,8 +221,8 @@ const Navbar = ({Search,SetSearch}) => {
 
                     {/* Dark Mode Button */}
 
-                    <button className='shrink-0 rounded-2xl bg-slate-600 p-2'>
-                        <Moon className='text-black' size={24} />
+                    <button onClick={() => HandleDarkMode()} className='shrink-0 rounded-2xl bg-slate-600 p-2'>
+                        {DarkMode ? <Sun size={24} className='text-black' /> : <Moon size={24} className='text-black' />}
                     </button>
 
                 </div>
@@ -220,7 +239,7 @@ const Navbar = ({Search,SetSearch}) => {
                         <Heart size={23} />
 
                         <span className='absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white'>
-                            2
+                            {WishCount}
                         </span>
 
                     </NavLink>
@@ -232,7 +251,7 @@ const Navbar = ({Search,SetSearch}) => {
                         <ShoppingCart size={24} />
 
                         <span className='absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white'>
-                            2
+                            {CartCount}
                         </span>
 
                     </NavLink>
