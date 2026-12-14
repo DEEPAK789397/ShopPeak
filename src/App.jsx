@@ -25,7 +25,6 @@ import Shoes from "./Pages/Shoes"
 import Accessories from "./Pages/Accessories"
 import Beauty from "./Pages/Beauty"
 import Login from "./Pages/Login"
-import ProtectedRoute from './Components/ProtectedRoute'
 import Signup from "./Pages/SignUp"
 import ForgotPassword from "./Pages/Forgot"
 import MyProfile from "./Pages/Myprofile"
